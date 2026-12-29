@@ -1,6 +1,6 @@
-# ghlearning-xunit-sample
+# sample-xunit
 
-[![.NET](https://github.com/gordon-hung/ghlearning-xunit-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-xunit-sample/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-xunit-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-xunit-sample)
+[![.NET](https://github.com/gordon-hung/sample-xunit/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-xunit/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/sample-xunit/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-xunit)
 
 [English](README.md) | **繁體中文**
 
@@ -10,8 +10,8 @@
 
 | 專案 | 內容 |
 |---|---|
-| `src/GHLearning.XUnitSample.Core` | `CalculatorUtensil`：被測試的程式碼 |
-| `test/GHLearning.XUnitSample.CoreTests` | `CalculatorUtensilUnitTest`：`[Theory]` + `[InlineData]` 測試 |
+| `src/SampleXUnit.Core` | `CalculatorUtensil`：被測試的程式碼 |
+| `test/SampleXUnit.CoreTests` | `CalculatorUtensilUnitTest`：`[Theory]` + `[InlineData]` 測試 |
 
 ```csharp
 [Theory]

@@ -1,6 +1,6 @@
-# ghlearning-xunit-sample
+# sample-xunit
 
-[![.NET](https://github.com/gordon-hung/ghlearning-xunit-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-xunit-sample/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-xunit-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-xunit-sample)
+[![.NET](https://github.com/gordon-hung/sample-xunit/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-xunit/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/sample-xunit/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-xunit)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -10,8 +10,8 @@ A minimal example of unit testing with [xUnit.net](https://github.com/xunit/xuni
 
 | Project | Content |
 |---|---|
-| `src/GHLearning.XUnitSample.Core` | `CalculatorUtensil` - the code under test |
-| `test/GHLearning.XUnitSample.CoreTests` | `CalculatorUtensilUnitTest` - `[Theory]` + `[InlineData]` tests |
+| `src/SampleXUnit.Core` | `CalculatorUtensil` - the code under test |
+| `test/SampleXUnit.CoreTests` | `CalculatorUtensilUnitTest` - `[Theory]` + `[InlineData]` tests |
 
 ```csharp
 [Theory]

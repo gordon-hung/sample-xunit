@@ -1,6 +1,6 @@
-﻿using GHLearning.XUnitSample.Core;
+﻿using SampleXUnit.Core;
 
-namespace GHLearning.XUnitSample.CoreTests;
+namespace SampleXUnit.CoreTests;
 
 public class CalculatorUtensilUnitTest
 {
