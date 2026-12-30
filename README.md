@@ -1,6 +1,6 @@
 # sample-xunit
 
-[![.NET](https://github.com/gordon-hung/sample-xunit/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-xunit/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/sample-xunit/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-xunit)
+[![.NET](https://github.com/gordon-hung/sample-xunit/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-xunit/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-xunit) [![codecov](https://codecov.io/github/gordon-hung/sample-xunit/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-xunit)
 
 **English** | [繁體中文](README.zh-TW.md)
 
