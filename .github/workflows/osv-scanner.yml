@@ -1,0 +1,58 @@
+name: OSV-Scanner
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+  # 每週一掃描，找出程式碼沒有變動、但新公布的漏洞
+  schedule:
+    - cron: "23 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      # 上傳 SARIF 到 Security 分頁
+      security-events: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 11.0.x
+
+      # csproj 只列出直接參考的套件；packages.lock.json 才包含間接套件。只在 CI 產生，不 commit
+      - name: Generate packages.lock.json
+        run: dotnet restore -p:RestorePackagesWithLockFile=true
+
+      # 發現漏洞或掃描失敗時，這一步會失敗
+      - name: Scan dependencies
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
+        with:
+          scan-args: |-
+            --recursive
+            --format=sarif
+            --output-file=osv-results.sarif
+            ./
+
+      # 有漏洞時也要上傳；來自 fork 的 PR 沒有寫入權限，因此略過
+      - name: Upload SARIF
+        if: >-
+          !cancelled() && hashFiles('osv-results.sarif') != '' &&
+          (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: osv-results.sarif
+          category: osv-scanner
